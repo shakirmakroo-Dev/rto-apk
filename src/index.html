@@ -112,6 +112,42 @@
       border-color: #fb7185;
       box-shadow: 0 0 18px rgba(244, 63, 94, 0.25);
     }
+    /* GPU-accelerated zero-lag steering wheel */
+    #steering-wheel-svg {
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    /* Custom touch-friendly sensitivity slider */
+    input[type="range"].sens-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      outline: none;
+    }
+    input[type="range"].sens-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fbbf24;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+    input[type="range"].sens-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fbbf24;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
     /* Scrollbar inside setup modal */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
@@ -267,25 +303,45 @@
         </div>
       </div>
 
-      <!-- 3. SELECT MODE -->
-      <div>
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Select Mode</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-mode="coach" class="menu-mode-btn menu-card menu-card-active-emerald rounded-xl p-2 sm:p-2.5 text-left flex items-center justify-between gap-2">
-            <div>
-              <div class="text-xs sm:text-[13px] font-extrabold text-emerald-300">PRACTICE (Coach)</div>
-              <div class="text-[10px] text-slate-300 mt-0.5">Guide line, driving tips &amp; mirror cues</div>
-            </div>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-          </button>
+      <!-- 3. SELECT MODE & STEERING SENSITIVITY -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <!-- Select Mode -->
+        <div class="sm:col-span-7">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Select Mode</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-mode="coach" class="menu-mode-btn menu-card menu-card-active-emerald rounded-xl p-2 sm:p-2.5 text-left flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-[13px] font-extrabold text-emerald-300">PRACTICE (Coach)</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">Guide line, tips &amp; mirror cues</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            </button>
 
-          <button type="button" data-mode="exam" class="menu-mode-btn menu-card rounded-xl p-2 sm:p-2.5 text-left flex items-center justify-between gap-2">
-            <div>
-              <div class="text-xs sm:text-[13px] font-extrabold text-white">EXAM MODE</div>
-              <div class="text-[10px] text-slate-400 mt-0.5">Official RTO test · No guide line · 0 hits</div>
+            <button type="button" data-mode="exam" class="menu-mode-btn menu-card rounded-xl p-2 sm:p-2.5 text-left flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-[13px] font-extrabold text-white">EXAM MODE</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Official test · No guide · 0 hits</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Steering Sensitivity -->
+        <div class="sm:col-span-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Steering Sensitivity</span>
+            <span id="menu-sens-label" class="font-mono-num text-[10px] font-extrabold text-amber-300">1.2× Normal</span>
+          </div>
+          <div class="menu-card rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5">
+            <input id="input-steer-sens" type="range" min="0.5" max="2.5" step="0.1" value="1.2" class="sens-slider" aria-label="Steering Sensitivity" />
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" data-sens="0.7" class="sens-preset-btn py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-[9px] font-bold text-slate-300 transition">0.7× Soft</button>
+              <button type="button" data-sens="1.2" class="sens-preset-btn py-0.5 rounded bg-amber-500 text-slate-950 border border-amber-300 text-[9px] font-extrabold transition">1.2× Norm</button>
+              <button type="button" data-sens="1.7" class="sens-preset-btn py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-[9px] font-bold text-slate-300 transition">1.7× Fast</button>
+              <button type="button" data-sens="2.2" class="sens-preset-btn py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-[9px] font-bold text-slate-300 transition">2.2× Pro</button>
             </div>
-            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
-          </button>
+          </div>
         </div>
       </div>
 
@@ -596,8 +652,8 @@
         </button>
       </div>
 
-      <div id="steering-wheel-area" class="touch-none-control relative w-28 h-28 sm:w-36 sm:h-36 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing">
-        <svg id="steering-wheel-svg" class="w-full h-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.75)]" viewBox="0 0 220 220">
+      <div id="steering-wheel-area" class="touch-none-control relative w-32 h-32 sm:w-40 sm:h-40 rounded-full shadow-[0_10px_22px_rgba(0,0,0,0.72)] flex items-center justify-center cursor-grab active:cursor-grabbing">
+        <svg id="steering-wheel-svg" class="touch-none-control w-full h-full pointer-events-none" viewBox="0 0 220 220">
           <defs>
             <radialGradient id="drWheelRim" cx="50%" cy="50%" r="50%">
               <stop offset="74%" stop-color="#181c24"/>
@@ -1250,10 +1306,17 @@
       // =========================================================================
       // 4. STATE
       // =========================================================================
+      let savedSens = 1.2;
+      try {
+        const rawSens = parseFloat(localStorage.getItem('rto_steer_sens'));
+        if (!isNaN(rawSens) && rawSens >= 0.5 && rawSens <= 2.5) savedSens = rawSens;
+      } catch (e) {}
+
       const state = {
         menuOpen: true,
         presetId: 'anantnag',
         vehicleId: 'alto800',
+        steerSensitivity: savedSens,
         track: null,
         coachMode: true,
         demoMode: false,
@@ -2316,6 +2379,8 @@
       const elMenuSoundOn = document.getElementById('menu-sound-on');
       const elMenuSoundOff = document.getElementById('menu-sound-off');
       const elBtnModalMenu = document.getElementById('btn-modal-menu');
+      const elInputSteerSens = document.getElementById('input-steer-sens');
+      const elMenuSensLabel = document.getElementById('menu-sens-label');
       const elHudModeTag = document.getElementById('hud-mode-tag');
       const elHudCarTag = document.getElementById('hud-car-tag');
       const elHudTrackTag = document.getElementById('hud-track-tag');
@@ -2819,7 +2884,7 @@
         if (state.demoMode && !state.run.finished) {
           stepDemoAutopilot(dt);
         } else {
-        const steerRate = 0.55;
+        const steerRate = 0.65 * (state.steerSensitivity || 1.2);
         const userSteering = state.inputs.left || state.inputs.right || isDraggingWheel;
         if (state.inputs.left) {
           c.steerAngle = Math.max(-VEHICLE.maxSteerRad, c.steerAngle - steerRate * dt);
@@ -3291,34 +3356,77 @@
 
       function hideModal() { elModal.classList.add('hidden'); }
 
-      // Steering wheel pointer drag
+      // Zero-lag responsive steering wheel touch/pointer controller
       let isDraggingWheel = false;
+      let activeWheelPointerId = null;
       let lastPointerAngle = 0;
-      function getPointerAngle(e) {
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      function getWheelMetrics(e) {
         const rect = elSteerArea.getBoundingClientRect();
-        return Math.atan2(e.clientY - (rect.top + rect.height / 2), e.clientX - (rect.left + rect.width / 2));
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        return {
+          angle: Math.atan2(dy, dx),
+          dist: Math.hypot(dx, dy),
+          radius: rect.width / 2,
+          x: e.clientX,
+          y: e.clientY
+        };
       }
+
       elSteerArea.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
         ensureAudio();
         isDraggingWheel = true;
-        lastPointerAngle = getPointerAngle(e);
-        elSteerArea.setPointerCapture(e.pointerId);
+        activeWheelPointerId = e.pointerId;
+        const m = getWheelMetrics(e);
+        lastPointerAngle = m.angle;
+        lastPointerX = m.x;
+        lastPointerY = m.y;
+        try { elSteerArea.setPointerCapture(e.pointerId); } catch (err) {}
       });
+
       elSteerArea.addEventListener('pointermove', function (e) {
-        if (!isDraggingWheel) return;
-        const curr = getPointerAngle(e);
-        let delta = curr - lastPointerAngle;
-        if (delta > Math.PI) delta -= Math.PI * 2;
-        if (delta < -Math.PI) delta += Math.PI * 2;
-        lastPointerAngle = curr;
-        const sens = VEHICLE.maxSteerRad / (Math.PI * 3.0);
-        state.car.steerAngle = Math.max(-VEHICLE.maxSteerRad, Math.min(VEHICLE.maxSteerRad, state.car.steerAngle + delta * sens));
+        if (!isDraggingWheel || e.pointerId !== activeWheelPointerId) return;
+        e.preventDefault();
+        const m = getWheelMetrics(e);
+        const mult = state.steerSensitivity || 1.2;
+
+        // Primary: rotary angle delta (with 12px center-hub deadzone so hub touches don't jump)
+        let rotDelta = 0;
+        if (m.dist > 12) {
+          rotDelta = m.angle - lastPointerAngle;
+          if (rotDelta > Math.PI) rotDelta -= Math.PI * 2;
+          if (rotDelta < -Math.PI) rotDelta += Math.PI * 2;
+        }
+        lastPointerAngle = m.angle;
+
+        // Secondary: subtle horizontal thumb-slide assist when thumb is near the center hub
+        const dxPx = m.x - lastPointerX;
+        lastPointerX = m.x;
+        lastPointerY = m.y;
+
+        // At 1.0x sensitivity, ~180 deg (PI rad) of wheel rotation reaches full 35 deg lock
+        const rotGain = (VEHICLE.maxSteerRad / Math.PI) * mult;
+        const hubAssist = m.dist <= 18 ? ((dxPx / Math.max(40, m.radius)) * VEHICLE.maxSteerRad * 0.65 * mult) : 0;
+
+        state.car.steerAngle = Math.max(
+          -VEHICLE.maxSteerRad,
+          Math.min(VEHICLE.maxSteerRad, state.car.steerAngle + rotDelta * rotGain + hubAssist)
+        );
         updateSteeringUI();
       });
+
       function endWheelDrag(e) {
         if (!isDraggingWheel) return;
+        if (e && activeWheelPointerId !== null && e.pointerId !== activeWheelPointerId) return;
         isDraggingWheel = false;
-        try { elSteerArea.releasePointerCapture(e.pointerId); } catch (err) {}
+        activeWheelPointerId = null;
+        try { if (e) elSteerArea.releasePointerCapture(e.pointerId); } catch (err) {}
       }
       elSteerArea.addEventListener('pointerup', endWheelDrag);
       elSteerArea.addEventListener('pointercancel', endWheelDrag);
@@ -3388,6 +3496,40 @@
         btn.addEventListener('click', function () {
           playClickSound();
           loadVehicle(btn.getAttribute('data-vehicle'));
+        });
+      });
+
+      function setSteerSensitivity(val, silent) {
+        const clamped = Math.max(0.5, Math.min(2.5, Math.round(val * 10) / 10));
+        state.steerSensitivity = clamped;
+        try { localStorage.setItem('rto_steer_sens', String(clamped)); } catch (e) {}
+        if (elInputSteerSens) elInputSteerSens.value = clamped.toFixed(1);
+        if (elMenuSensLabel) {
+          let tag = 'Normal';
+          if (clamped <= 0.8) tag = 'Soft';
+          else if (clamped >= 2.0) tag = 'Pro';
+          else if (clamped >= 1.5) tag = 'Fast';
+          elMenuSensLabel.textContent = clamped.toFixed(1) + '× ' + tag;
+        }
+        document.querySelectorAll('.sens-preset-btn').forEach(function (btn) {
+          const bVal = parseFloat(btn.getAttribute('data-sens'));
+          const active = Math.abs(bVal - clamped) < 0.05;
+          btn.className = active
+            ? 'sens-preset-btn py-0.5 rounded bg-amber-500 text-slate-950 border border-amber-300 text-[9px] font-extrabold transition'
+            : 'sens-preset-btn py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-[9px] font-bold text-slate-300 transition';
+        });
+        if (!silent) playClickSound();
+      }
+
+      if (elInputSteerSens) {
+        elInputSteerSens.addEventListener('input', function () {
+          setSteerSensitivity(parseFloat(elInputSteerSens.value), true);
+        });
+      }
+
+      document.querySelectorAll('.sens-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setSteerSensitivity(parseFloat(btn.getAttribute('data-sens')), false);
         });
       });
 
@@ -3565,6 +3707,7 @@
         if (rafId) cancelAnimationFrame(rafId);
         loadPreset('anantnag');
         renderSetupCalculator(15);
+        setSteerSensitivity(state.steerSensitivity, true);
         openHomeMenu();
         rafId = requestAnimationFrame(animate);
       };
